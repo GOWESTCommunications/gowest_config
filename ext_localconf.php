@@ -1,5 +1,5 @@
 <?php
-defined('TYPO3_MODE') || die();
+defined('TYPO3') || die();
 
 /***************
  * Add default RTE configuration
@@ -9,7 +9,7 @@ $GLOBALS['TYPO3_CONF_VARS']['FE']['hidePagesIfNotTranslatedByDefault'] = 1;
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['sitename'] = sprintf(
 	'%s: %s (%s)',
 	str_replace('.go-west.at', '', php_uname('n')),
-	$_SERVER['HTTP_HOST'],
+	$_SERVER['HTTP_HOST'] ?? '',
 	(string)TYPO3\CMS\Core\Core\Environment::getContext()
 );
 
@@ -20,7 +20,7 @@ $reflectionPropertyAllowOverrideMatrix->setAccessible(true); // make protected p
 $allowOverrideMatrix = $reflectionPropertyAllowOverrideMatrix->getValue();
 $allowOverrideMatrix['input'][] = 'type';
 $allowOverrideMatrix['input'][] = 'renderType';
-$reflectionPropertyAllowOverrideMatrix->setValue($allowOverrideMatrix);
+$reflectionPropertyAllowOverrideMatrix->setValue(null, $allowOverrideMatrix);
 
 // Cache clear hooks
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['clearCachePostProc'][] = \Gowest\GowestConfig\Hooks\CacheClearHook::class . '->clearCachePostProc';

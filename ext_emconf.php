@@ -9,9 +9,9 @@ $EM_CONF['gowest_config'] = [
     'category' => 'templates',
     'constraints' => [
         'depends' => [
-            'typo3' => '9.5.0-10.4.99',
-            'fluid_styled_content' => '9.5.0-10.4.99',
-            'rte_ckeditor' => '9.5.0-10.4.99'
+            'typo3' => '11.5.0-11.5.99',
+            'fluid_styled_content' => '11.5.0-11.5.99',
+            'rte_ckeditor' => '11.5.0-11.5.99'
         ],
         'conflicts' => [
         ],
@@ -28,5 +28,5 @@ $EM_CONF['gowest_config'] = [
     'author' => 'Andreas Lochner',
     'author_email' => 'a.lochner@go-west.at',
     'author_company' => 'GO.WEST',
-    'version' => '1.0.8',
+    'version' => '1.1.0',
 ];

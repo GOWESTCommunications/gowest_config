@@ -1,5 +1,5 @@
 <?php
-defined('TYPO3_MODE') || die();
+defined('TYPO3') || die();
 $GLOBALS['TYPO3_CONF_VARS']['GFX']['colorspace'] = 'sRGB';
 
 
@@ -161,15 +161,15 @@ $GLOBALS['TCA']['tt_content']['columns']['colPos']['config']['items'] = [
 ];
 
 // Reload if crop is enabled
-if($GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate']) {
+if (!empty($GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate'])) {
     $GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate'] .= ',tx_gowestconfig_crop';
 } else {
-    $GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate'] .= 'tx_gowestconfig_crop';
+    $GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate'] = ($GLOBALS['TCA']['tt_content']['ctrl']['requestUpdate'] ?? '') . 'tx_gowestconfig_crop';
 }
 
 
 // remove image orient field 
-$GLOBALS['TCA']['tt_content']['palettes']['gallerySettings']['showitem'] = str_replace('imageorient;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:imageorient_formlabel,', '', $GLOBALS['TCA']['tt_content']['palettes']['gallerySettings']['showitem']);
+$GLOBALS['TCA']['tt_content']['palettes']['gallerySettings']['showitem'] = str_replace('imageorient;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:imageorient_formlabel,', '', (string)($GLOBALS['TCA']['tt_content']['palettes']['gallerySettings']['showitem'] ?? ''));
 
 
 $GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem'] = str_replace(
@@ -178,11 +178,11 @@ $GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem'] = str_
     tx_gowestconfig_aspect_ratio;Aspect ratio,
     tx_gowestconfig_crop;Cropping
         ',
-    $GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem']
+    (string)($GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem'] ?? '')
 );
 
 $GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem'] = str_replace(
     'imageheight;LLL:EXT:frontend/Resources/Private/Language/Database.xlf:tt_content.palette.mediaAdjustments.imageheight,',
 '',
-$GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem']
+(string)($GLOBALS['TCA']['tt_content']['palettes']['mediaAdjustments']['showitem'] ?? '')
 );

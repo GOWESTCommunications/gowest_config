@@ -11,6 +11,21 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 
 class CloudflareService
 {
+    /**
+     * @var RequestFactoryInterface
+     */
+    protected $requestFactory;
+
+    /**
+     * @var SiteFinder
+     */
+    protected $siteFinder;
+
+    /**
+     * @var Connection[]
+     */
+    protected $dbConnections = [];
+
     public function __construct()
     {
         $this->requestFactory = GeneralUtility::makeInstance(RequestFactoryInterface::class);
@@ -113,7 +128,7 @@ class CloudflareService
 
         $langConfig = [];
 
-        foreach ($config['languages'] as $lang) {
+        foreach ($config['languages'] ?? [] as $lang) {
             $langConfig[$lang['languageId']] = str_replace('/', '', $lang['base']);
         }
 
@@ -151,7 +166,7 @@ class CloudflareService
 
         $urls = [];
 
-        if(is_array($config['urls'])) {
+        if(is_array($config['urls'] ?? null)) {
             foreach($config['urls'] as $baseUrl) {
                 foreach($slugs as $slug) {
                     $urls[] = $baseUrl . $slug;
@@ -193,7 +208,7 @@ class CloudflareService
         foreach($sites as $site) {
             $siteConfig = $site->getConfiguration();
             $config = $siteConfig['gowest_config']['cloudflare'] ?? [];
-            $config['allowPurgeAll'] = $config['allowPurgeAll'] ? true : false;
+            $config['allowPurgeAll'] = !empty($config['allowPurgeAll']);
             if($this->validateConfig($config) && $config['allowPurgeAll'] === true) {
                 $config['languages'] = $siteConfig['languages'] ?? [];
                 $cloudflareConfigs[$site->getRootPageId()] = $config;

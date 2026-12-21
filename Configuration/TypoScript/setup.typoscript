@@ -24,10 +24,34 @@ lib.parseFunc {
     nonTypoTagStdWrap.HTMLparser.tags.ol.fixAttrib.class.list = ce-bullets
 }
 
+# TYPO3 11 upgrade: EXT:headless 2.7 (TYPO3 10) rendered the bodytext of text, textpic and textmedia with
+# lib.parseFunc_links. The "2.x" TypoScript of EXT:headless 3 uses lib.parseFunc_RTE instead, which changes
+# the HTML (class="ce-bullets" on every list, removed line breaks around lists). Keep the TYPO3 10 output.
+tt_content.text.fields.content.fields.bodytext.parseFunc =< lib.parseFunc_links
+tt_content.textpic.fields.content.fields.bodytext.parseFunc =< lib.parseFunc_links
+tt_content.textmedia.fields.content.fields.bodytext.parseFunc =< lib.parseFunc_links
+
 
 ###################
 #### PAGE JSON ####
 ###################
+# TYPO3 11: a "special = directory" menu no longer checks that the directory page itself is visible.
+# The quicklinks folder (page 22, defined in the sys_template records) is hidden, so TYPO3 10 returned [].
+# Render the menu only while that page is visible, as before.
+lib.page.fields.quicklinks.dataProcessing.10.if.isTrue.cObject = RECORDS
+lib.page.fields.quicklinks.dataProcessing.10.if.isTrue.cObject {
+    tables = pages
+    source = 22
+    dontCheckPid = 1
+    conf.pages = TEXT
+    conf.pages.field = uid
+}
+
+# TYPO3 11 applies pages.target of an "External URL" page to typolinks pointing at it. bookingpid of
+# apart-irene points to such a page (uid 395, target _blank), which turned "target" from "" into
+# 'target="_blank"'. An empty extTarget keeps the TYPO3 10 value (the Nuxt frontend only reads bookingpid.url).
+lib.page.fields.bookingpid.typolink.extTarget =
+
 lib.page.fields {
     rootPid = TEXT
     rootPid.value = {$const.rootpid}

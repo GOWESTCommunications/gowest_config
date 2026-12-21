@@ -1,5 +1,5 @@
 <?php
-defined('TYPO3_MODE') || die();
+defined('TYPO3') || die();
 
 $ttcontentColumn = array(
     'tx_gowestconfig_gutter' => array (
@@ -63,7 +63,7 @@ $ttcontentColumn = array(
             'type'  => 'check',
             'items' => array (
                 '1' => array(
-                    '0' => 'LLL:EXT:lang/locallang_core.xml:labels.enabled',
+                    '0' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.enabled',
                 ),
             ),
         ),
